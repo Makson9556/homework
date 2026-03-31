@@ -1,11 +1,24 @@
-header{
+
+
+/* header{
     height: 65px;
     width: 100%;
     background-color: #010632;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    /* padding: 0 50px; */
+    padding: 0 16px;
+    flex-wrap: wrap;
+} */
+
+header {
+    min-height: 65px;
+    width: 100%;
+    background-color: #010632;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
 }
 
 header h1{
@@ -37,13 +50,22 @@ header h1:hover{
     to { opacity: 1; }
 }
 
-header div{
+/* header div{
     width: 50%;
     display: flex;
     gap: 10px;
+    width: auto;
+
+} */
+
+.headerLeftPart,
+.headerRightPart {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.headerLeftPart{
+/* .headerLeftPart{
     display: flex;
     gap: 10px;
     justify-content: center;
@@ -55,6 +77,16 @@ header div{
     justify-content: flex-end;
     align-items: center;
     padding-right: 20px;
+} */
+
+.headerLeftPart {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.headerRightPart {
+    flex-shrink: 0;
 }
 
 .search-form{
@@ -259,104 +291,44 @@ main {
     overflow-x: auto;
 }
 
-/* Laptop adaptation */
-@media (max-width: 1440px) {
+
+
+@media (max-width: 900px) {
     header {
-        padding: 0 20px;
-    }
-
-    header h1 {
-        font-size: 18px;
-    }
-
-    header div {
-        width: auto;
-        gap: 8px;
-    }
-
-    .headerLeftPart {
-        justify-content: flex-start;
-        gap: 8px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 16px;
     }
 
     .headerRightPart {
-        padding-right: 10px;
-    }
-
-    .search-input {
-        min-width: 170px;
-        font-size: 13px;
-        padding: 5px 9px;
-    }
-
-    .search-button {
-        font-size: 13px;
-        padding: 5px 9px;
-    }
-
-    .model-cards-container {
-        max-width: 1300px;
-        margin: 0 auto;
-    }
-
-    .section-1 {
-        gap: 0;
-    }
-
-    .model-card,
-    .model-card2,
-    .model-card3 {
-        flex: 0 0 33.3333%;
-        max-width: 33.3333%;
-        min-height: 320px;
-    }
-
-    .section-2,
-    .section-3 {
-        max-width: 1300px;
-        margin: 0 auto;
-        padding: 20px;
-    }
-
-    .advantages-wrapper {
-        padding: 18px;
-    }
-
-    .advantages-title {
-        font-size: 22px;
-    }
-
-    .advantages-list li {
-        padding: 10px 10px 10px 32px;
-        font-size: 14px;
-    }
-
-    .models-table th,
-    .models-table td {
-        font-size: 13px;
-    }
-}
-
-@media (max-width: 1024px) {
-    .model-card,
-    .model-card2,
-    .model-card3 {
-        flex: 0 0 50%;
-        max-width: 50%;
-        min-height: 260px;
-    }
-
-    .advantages-list {
-        grid-template-columns: 1fr;
-    }
-
-    .video-wrapper {
         width: 100%;
     }
 
-    .section-2,
-    .section-3 {
-        padding: 16px;
+    .search-form {
+        width: 100%;
+    }
+
+    .search-input {
+        flex: 1;
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .section-1 {
+        flex-direction: column;
+    }
+
+    .model-card,
+    .model-card2,
+    .model-card3 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        min-height: 250px;
+    }
+
+    header h1 {
+        font-size: 16px;
     }
 }
 
